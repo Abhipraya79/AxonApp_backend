@@ -1,4 +1,4 @@
-import prisma from '../config/db.js';
+﻿import prisma from '../config/db.js';
 
 // GET /api/performance/employees
 export const fetchEmployeePerformance = async () => {
@@ -29,7 +29,7 @@ export const fetchEmployeePerformance = async () => {
 
   const employeeStats = employees.map((employee) => {
     const activeCustomers = employee.customers.length;
-    
+
     let totalRevenue = 0;
     let totalOrders = 0;
 
@@ -160,6 +160,7 @@ export const fetchVendorPerformance = async () => {
         totalProducts: 0,
         totalQuantitySold: 0,
         totalRevenue: 0,
+        totalOrders: 0,
       };
     }
 
@@ -168,6 +169,7 @@ export const fetchVendorPerformance = async () => {
     product.orderdetails.forEach((detail) => {
       vendorMap[vendor].totalQuantitySold += detail.quantityordered;
       vendorMap[vendor].totalRevenue += detail.quantityordered * Number(detail.priceeach);
+      vendorMap[vendor].totalOrders += 1;
     });
   });
 
